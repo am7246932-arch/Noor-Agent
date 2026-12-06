@@ -1,3 +1,4 @@
+
 name: Build Noor Agent APK
 
 on:
@@ -19,7 +20,7 @@ jobs:
 
       - name: Extract offline Quran pack
         run: |
-          unzip -o NoorAgent_Quran_Offline_Pack.zip -d .
+          unzip -o NoorAgent_Quran_Offline_Pack_v2.zip -d .
           test -f app/src/main/assets/quran_uthmani.json
           test -f app/src/main/java/com/nooragent/app/MainActivity.kt
 
@@ -27,7 +28,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
       - name: Set up Gradle 8.7
         uses: gradle/actions/setup-gradle@v4
